@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Mozo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Panel del Mozo</h1>
+
+        <button onclick="logout()">Cerrar sesión</button>
+
+        <h2>Crear nuevo pedido</h2>
+
+        <label>Seleccionar mesa:</label>
+
+        <select id="table">
+            <option value="1">Mesa 1</option>
+            <option value="2">Mesa 2</option>
+            <option value="3">Mesa 3</option>
+            <option value="4">Mesa 4</option>
+            <option value="5">Mesa 5</option>
+        </select>
+
+        <h3>Seleccionar platos</h3>
+
+        <div class="food">
+            <label>
+                <input type="checkbox" value="Hamburguesa">
+                Hamburguesa
+            </label>
+
+            <input
+                type="number"
+                id="qty1"
+                min="1"
+                max="50"
+                value="1"
+            >
+        </div>
+
+        <div class="food">
+            <label>
+                <input type="checkbox" value="Ensalada César">
+                Ensalada César
+            </label>
+
+            <input
+                type="number"
+                id="qty2"
+                min="1"
+                max="50"
+                value="1"
+            >
+        </div>
+
+        <div class="food">
+            <label>
+                <input type="checkbox" value="Refresco">
+                Refresco
+            </label>
+
+            <input
+                type="number"
+                id="qty3"
+                min="1"
+                max="50"
+                value="1"
+            >
+        </div>
+
+        <button onclick="createOrder()">
+            Enviar pedido a cocina
+        </button>
+
+        <p id="message"></p>
+
+        <h2>Notificaciones</h2>
+        <div id="notifications"></div>
+
+        <h2>Mis pedidos</h2>
+
+        <div id="orders"></div>
+
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</body>
+</html>
