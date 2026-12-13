@@ -17,6 +17,7 @@ configureSockets(io);
 
 app.use(express.json());
 app.use(express.static("public"));
+app.get("/", (req, res) => {res.redirect("/login.html");});
 
 app.use("/api", authRoutes);
 app.use("/api/orders", orderRoutes(io));
